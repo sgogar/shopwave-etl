@@ -1,0 +1,13 @@
+[
+  {"name": "sale_date", "type": "DATE"},
+  {"name": "source_file", "type": "STRING"},
+  {"name": "source_generation", "type": "STRING"},
+  {"name": "processed_at", "type": "TIMESTAMP"},
+  {"name": "status", "type": "STRING"},
+  {"name": "store_id", "type": "STRING"},
+  {"name": "rows_in", "type": "INTEGER"},
+  {"name": "rows_valid", "type": "INTEGER"},
+  {"name": "rows_rejected", "type": "INTEGER"},
+  {"name": "net_amount", "type": "NUMERIC"},
+  {"name": "reasons", "type": "STRING"}
+]

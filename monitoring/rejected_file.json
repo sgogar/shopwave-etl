@@ -1,0 +1,10 @@
+{
+  "displayName": "ShopWave: store file rejected",
+  "documentation": {"content": "A store file failed validation. See the reasons in the log entry. Ask the store for a corrected file; uploading it again under the same name replaces the bad one.", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Validator logged a rejected file",
+    "conditionMatchedLog": {"filter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"shopwave-api\" AND jsonPayload.message=\"file rejected\""}
+  }],
+  "alertStrategy": {"notificationRateLimit": {"period": "3600s"}, "autoClose": "86400s"}
+}

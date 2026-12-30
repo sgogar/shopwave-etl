@@ -1,0 +1,21 @@
+product_id,product_name,category,list_price
+P001,Wireless Earbuds,Electronics,79.00
+P002,Bluetooth Speaker,Electronics,49.00
+P003,Phone Charger,Electronics,19.50
+P004,Smart Watch,Electronics,149.00
+P005,Cotton T-Shirt,Clothing,15.00
+P006,Denim Jacket,Clothing,68.00
+P007,Running Shoes,Clothing,92.00
+P008,Wool Beanie,Clothing,18.00
+P009,Ceramic Mug,Home,12.00
+P010,Desk Lamp,Home,34.00
+P011,Throw Blanket,Home,42.00
+P012,Scented Candle,Home,16.50
+P013,Face Moisturizer,Beauty,24.00
+P014,Shampoo,Beauty,11.00
+P015,Lip Balm Set,Beauty,9.50
+P016,Sunscreen SPF 50,Beauty,14.00
+P017,Yoga Mat,Sports,28.00
+P018,Water Bottle,Sports,17.00
+P019,Resistance Bands,Sports,21.00
+P020,Jump Rope,Sports,13.00

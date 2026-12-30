@@ -1,0 +1,13 @@
+{
+  "displayName": "ShopWave: daily pipeline failed",
+  "documentation": {"content": "A shopwave_daily run failed, so the dashboard still shows the last good data. Open the run in Airflow; the failed check says what is wrong.", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Failed DAG run",
+    "conditionThreshold": {
+      "filter": "resource.type=\"cloud_composer_workflow\" AND metric.type=\"composer.googleapis.com/workflow/run_count\" AND metric.labels.state=\"failed\"",
+      "comparison": "COMPARISON_GT", "thresholdValue": 0, "duration": "0s",
+      "aggregations": [{"alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_DELTA"}]
+    }
+  }]
+}

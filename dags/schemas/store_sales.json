@@ -1,0 +1,14 @@
+[
+  {"name": "sale_date", "type": "DATE"},
+  {"name": "transaction_id", "type": "STRING"},
+  {"name": "line_number", "type": "INTEGER"},
+  {"name": "sale_ts", "type": "TIMESTAMP"},
+  {"name": "store_id", "type": "STRING"},
+  {"name": "product_id", "type": "STRING"},
+  {"name": "quantity", "type": "INTEGER"},
+  {"name": "unit_price", "type": "NUMERIC"},
+  {"name": "discount_amount", "type": "NUMERIC"},
+  {"name": "payment_method", "type": "STRING"},
+  {"name": "source_file", "type": "STRING"},
+  {"name": "source_row", "type": "INTEGER"}
+]

@@ -1,0 +1,13 @@
+{
+  "displayName": "ShopWave: order messages in the dead-letter topic",
+  "documentation": {"content": "BigQuery could not store some order messages. See shopwave_ops.order_dead_letters for each message and the reason.", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Unread dead letters",
+    "conditionThreshold": {
+      "filter": "resource.type=\"pubsub_subscription\" AND resource.labels.subscription_id=\"shopwave-orders-dlq-pull\" AND metric.type=\"pubsub.googleapis.com/subscription/num_undelivered_messages\"",
+      "comparison": "COMPARISON_GT", "thresholdValue": 0, "duration": "0s",
+      "aggregations": [{"alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_MAX"}]
+    }
+  }]
+}

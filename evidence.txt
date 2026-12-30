@@ -1,0 +1,73 @@
+
+==> 1. Files validated on arrival
+gs://shopwave-etl-16540-processed/sales/:
+
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/:
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/S01.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/S02.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/S03.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/S04.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-25/S05.csv
+
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/:
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/S01.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/S02.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/S03.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/S04.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-26/S05.csv
+
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/:
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/S01.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/S02.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/S03.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/S04.csv
+gs://shopwave-etl-16540-processed/sales/dt=2026-12-27/S05.csv
+gs://shopwave-etl-16540-rejected/files/dt=2026-12-25/S06.csv
+gs://shopwave-etl-16540-rejected/files/dt=2026-12-26/S06.csv
+gs://shopwave-etl-16540-rejected/files/dt=2026-12-27/S06.csv
+gs://shopwave-etl-16540-rejected/rows/dt=2026-12-25/S02.csv
+gs://shopwave-etl-16540-rejected/rows/dt=2026-12-26/S02.csv
+gs://shopwave-etl-16540-rejected/rows/dt=2026-12-27/S02.csv
+
+==> 2. DAG runs
+dag_id         | run_id                               | state   | run_after                        | logical_date              | start_date                       | end_date
+===============+======================================+=========+==================================+===========================+==================================+=================================
+shopwave_daily | demo-2026-12-25                      | success | 2026-12-28T20:29:25.193656+00:00 |                           | 2026-12-28T20:45:18.517405+00:00 | 2026-12-28T20:47:55.750875+00:00
+shopwave_daily | demo-2026-12-27                      | success | 2026-12-28T20:29:24.643748+00:00 |                           | 2026-12-28T20:43:42.470699+00:00 | 2026-12-28T20:45:17.269192+00:00
+shopwave_daily | demo-2026-12-26                      | success | 2026-12-28T20:29:24.175070+00:00 |                           | 2026-12-28T20:39:58.024516+00:00 | 2026-12-28T20:43:40.987136+00:00
+shopwave_daily | scheduled__2026-12-28T06:00:00+00:00 | success | 2026-12-28T06:00:00+00:00        | 2026-12-28T06:00:00+00:00 | 2026-12-28T20:48:58.482850+00:00 | 2026-12-28T20:49:49.504463+00:00
+
+==> 3. Streaming: stored messages and dead letters
++-------------+----------+---------------------+
+|   outcome   | messages |       latest        |
++-------------+----------+---------------------+
+| stored      |     2133 | 2026-12-28 20:50:17 |
+| dead letter |       79 | 2026-12-28 20:50:21 |
++-------------+----------+---------------------+
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------+
+|                           message                            |                                            why                                             |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------+
+| {"event_id": "fdf04f09-b219-4549-87f2-84ca1676ae28", "event_ | Table Schema Field: `quantity` is not compatible with the passed in JSON. JSON: two, table |
+| {"event_id": "de9d1cb4-2bb3-4b3a-bf1d-153c25ee3283", "event_ | Table Schema Field: `quantity` is not compatible with the passed in JSON. JSON: two, table |
+| {"event_id": "5ab49419-064f-41ae-9851-ff62caa242d5", "event_ | Table Schema Field: `quantity` is not compatible with the passed in JSON. JSON: two, table |
+| {"event_id": "2693c896-9fbf-4cf5-8be6-7b7e177ff0d6", "event_ | Table Schema Field: `quantity` is not compatible with the passed in JSON. JSON: two, table |
+| {"event_id": "1dbb0069-cdbc-4e8f-82d9-61a172742a61", "event_ | Table Schema Field: `quantity` is not compatible with the passed in JSON. JSON: two, table |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------+
+
+==> 4. Reconciliation: the difference must be 0
++------------+----------+-------------+----------------+---------------+-------------+-------------+----------------+-------------------+
+| sale_date  | channel  | source_rows | duplicate_rows | rejected_rows | unpaid_rows | curated_now | row_difference | amount_difference |
++------------+----------+-------------+----------------+---------------+-------------+-------------+----------------+-------------------+
+| 2026-12-25 | in_store |        1201 |              0 |           205 |           0 |         996 |              0 |                 0 |
+| 2026-12-25 | online   |         540 |             20 |            20 |          28 |         472 |              0 |                 0 |
+| 2026-12-26 | in_store |        1201 |              0 |           205 |           0 |         996 |              0 |                 0 |
+| 2026-12-26 | online   |         540 |             20 |            20 |          11 |         489 |              0 |                 0 |
+| 2026-12-27 | in_store |        1201 |              0 |           205 |           0 |         996 |              0 |                 0 |
+| 2026-12-27 | online   |         540 |             20 |            20 |          20 |         480 |              0 |                 0 |
++------------+----------+-------------+----------------+---------------+-------------+-------------+----------------+-------------------+
+
+
+==> 5. Cleanup, checked 2026-12-28 21:05 UTC
+Composer environments: 0
+Virtual machines, disks, addresses, load balancers, SQL databases: 0
+Test-data schedules: paused

@@ -1,0 +1,8 @@
+store_id,store_name,channel,city,region
+S01,ShopWave Downtown,in_store,Chicago,Midwest
+S02,ShopWave Lakeside,in_store,Milwaukee,Midwest
+S03,ShopWave Harbor,in_store,Boston,Northeast
+S04,ShopWave Midtown,in_store,New York,Northeast
+S05,ShopWave Bayview,in_store,San Francisco,West
+S06,ShopWave Mission,in_store,San Diego,West
+WEB,ShopWave Online,online,Online,Online
